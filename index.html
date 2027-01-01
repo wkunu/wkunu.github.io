@@ -1,269 +1,48 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>乌入入</title>
-<style>
-  body {
-    font-family: "Microsoft YaHei", sans-serif;
-    background: #eaeaea;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    color: #000;
-    -webkit-tap-highlight-color: transparent; /* 取消移动端点击高亮 */
-  }
-  .canvas-container {
-    position: relative;
-    width: 90vw;
-    max-width: 800px;
-    aspect-ratio: 1 / 1;
-    background: #fff;
-    border-radius: 10px;
-    overflow: hidden;
-    box-shadow: 0 0 10px rgba(0,0,0,0.1);
-    margin-top: 10px;
-  }
-  .layer {
-    position: absolute;
-    top: 0; left: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    pointer-events: none;
-  }
-  .controls {
-    display: flex;
-    justify-content: center;
-    overflow-x: auto;
-    width: 100%;
-    background: #fff;
-    margin-top: 10px;
-    border-top: 1px solid #ccc;
-    border-bottom: 1px solid #ccc;
-  }
-  .controls button {
-    flex: 1;
-    font-size: 18px; /* 字体加大 */
-    border: none;
-    background: transparent;
-    padding: 10px;
-    border-right: 1px solid #ccc;
-    color: #000; /* 强制黑色文字 */
-  }
-  .controls button:last-child {
-    border-right: none;
-  }
-  .controls button.active {
-    font-weight: bold;
-    background: #f9f9f9;
-  }
-  .options {
-    display: flex;
-    justify-content: center;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin-top: 10px;
-  }
-  .options img {
-    width: 70px;
-    height: 70px;
-    border-radius: 8px;
-    border: 2px solid transparent;
-    cursor: pointer;
-    background: #fff;
-  }
-  .options img.selected {
-    border-color: #ffb800;
-  }
-
-  footer {
-    font-size: 16px; /* 字体更大 */
-    color: #555;
-    margin-bottom: 10px;
-    text-align: center;
-    line-height: 1.4em;
-  }
-
-  .save-btn {
-    margin-bottom: 20px;
-    padding: 12px 24px;
-    background: #ffd66b;
-    border: none;
-    border-radius: 8px;
-    font-size: 18px; /* 字体更大 */
-    cursor: pointer;
-    color: #000; /* 强制黑色 */
-    -webkit-appearance: none; /* 取消iOS默认按钮样式 */
-  }
-  .save-btn:active,
-  .save-btn:focus {
-    color: #000;
-    outline: none;
-  }
-
-  /* 右侧竖排数字 */
-  .score {
-    position: fixed;
-    right: 10px;
-    top: 50%;
-    transform: translateY(-50%);
-    writing-mode: vertical-rl;
-    text-orientation: upright;
-    font-size: 14px; /* 字体更小 */
-    font-weight: normal;
-    color: #000;
-    background: none; /* 无背景 */
-    padding: 0;
-    border: none;
-  }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>欢迎来到我的网站</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #fff;
+      padding: 24px;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 20px;
+      padding: 48px 40px;
+      text-align: center;
+      max-width: 560px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    }
+    h1 { font-size: 2.4rem; margin-bottom: 16px; }
+    p { font-size: 1.1rem; line-height: 1.7; opacity: 0.92; }
+    .badge {
+      display: inline-block;
+      margin-top: 24px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      font-size: 0.85rem;
+    }
+  </style>
 </head>
 <body>
-
-  <div class="canvas-container" id="canvas">
-    <img id="layer-hair-back" class="layer">
-    <img id="layer-face" class="layer">
-    <img id="layer-hair-front" class="layer">
-    <img id="layer-sideburn" class="layer">
-    <img id="layer-eyebrow" class="layer">
-    <img id="layer-eye" class="layer">
-    <img id="layer-mouth" class="layer">
-    <img id="layer-decoration" class="layer">
-    <img id="layer-watermark" class="layer">
-  </div>
-
-  <div class="controls" id="category-buttons"></div>
-  <div class="options" id="option-list"></div>
-
-   <footer>此捏人是用于在闲鱼：乌入入 定制人类头套而制作的，<br>
-因为属于半定制，价格比全定制低很多，觉得配件少是正常的…！<br>
-右边的神秘数字就是参考价（最低价）。<br>
-<br>
-不需要定制头套的人也可以用来捏[已有的]角色或OC/发帖配图/做头像。<br>
-其余之外的[[任何事]]都[[不可以]]…！<br>
-<br>
-捏人作者:乌入入,仿生鱼鱼。<br></footer>
-
-  <button class="save-btn" id="save-btn">保存图片</button>
-
-  <div class="score" id="score">750</div>
-
-  <script>
-    const categories = [
-      { key: "hair-back", name: "后发", folder: "后发" },
-      { key: "face", name: "脸", folder: "脸" },
-      { key: "hair-front", name: "前发", folder: "前发" },
-      { key: "sideburn", name: "鬓角", folder: "鬓角" },
-      { key: "eyebrow", name: "眉毛", folder: "眉毛" },
-      { key: "eye", name: "眼睛", folder: "眼睛" },
-      { key: "mouth", name: "嘴巴", folder: "嘴巴" },
-      { key: "decoration", name: "装饰", folder: "装饰" },
-      { key: "watermark", name: "水印", folder: "水印" }
-    ];
-
-    const categoryButtons = document.getElementById("category-buttons");
-    const optionList = document.getElementById("option-list");
-    const scoreDisplay = document.getElementById("score");
-
-    let currentCategory = categories[0].key;
-    const selections = {};
-    let baseScore = 750;
-
-    // 按钮生成
-    categories.forEach(cat => {
-      const btn = document.createElement("button");
-      btn.textContent = cat.name;
-      if (cat.key === currentCategory) btn.classList.add("active");
-      btn.onclick = () => {
-        document.querySelectorAll(".controls button").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        currentCategory = cat.key;
-        renderOptions(cat);
-      };
-      categoryButtons.appendChild(btn);
-    });
-
-    // 自动加载素材
-    async function loadCategoryImages(folder) {
-      const images = [];
-      for (let i = 1; i <= 30; i++) {
-        const url = `assets/${folder}${i}.png`;
-        try {
-          const res = await fetch(url);
-          if (res.ok) images.push(url);
-          else break;
-        } catch {
-          break;
-        }
-      }
-      return images;
-    }
-
-    // 计算总值
-    function updateScore() {
-      let total = baseScore;
-      Object.values(selections).forEach(src => {
-        const match = src.match(/-(\d+)\.png$/);
-        if (match) total += parseInt(match[1]);
-      });
-      scoreDisplay.textContent = total;
-    }
-
-    // 渲染选项
-    async function renderOptions(cat) {
-      optionList.innerHTML = "加载中...";
-      const imgs = await loadCategoryImages(cat.folder);
-      optionList.innerHTML = "";
-      imgs.forEach(src => {
-        const img = document.createElement("img");
-        img.src = src;
-        if (selections[cat.key] === src) img.classList.add("selected");
-        img.onclick = () => {
-          selections[cat.key] = src;
-          document.getElementById("layer-" + cat.key).src = src;
-          updateScore();
-          renderOptions(cat);
-        };
-        optionList.appendChild(img);
-      });
-    }
-
-    // 初始化默认素材
-    async function init() {
-      for (const cat of categories) {
-        const imgs = await loadCategoryImages(cat.folder);
-        if (imgs.length > 0) {
-          selections[cat.key] = imgs[0];
-          document.getElementById("layer-" + cat.key).src = imgs[0];
-        }
-      }
-      renderOptions(categories[0]);
-      updateScore();
-    }
-    init();
-
-    // 保存功能
-    document.getElementById("save-btn").onclick = async () => {
-      const canvas = document.createElement("canvas");
-      canvas.width = 800;
-      canvas.height = 800;
-      const ctx = canvas.getContext("2d");
-      for (const cat of categories) {
-        const imgEl = document.getElementById("layer-" + cat.key);
-        if (imgEl.src) {
-          const img = await createImageBitmap(imgEl);
-          ctx.drawImage(img, 0, 0, 800, 800);
-        }
-      }
-      const link = document.createElement("a");
-      link.download = "nieren.png";
-      link.href = canvas.toDataURL("image/png");
-      link.click();
-    };
-  </script>
+  <main class="card">
+    <h1>👋 欢迎来到我的网站！</h1>
+    <p>这里是我的第一个 GitHub Pages 页面，很高兴见到你。</p>
+    <span class="badge">Powered by GitHub Pages</span>
+  </main>
 </body>
 </html>
