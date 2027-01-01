@@ -4,83 +4,30 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>网站后台管理</title>
+  <title>教程网站后台管理</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-      background: #f1f5f9;
-      color: #1e293b;
-      min-height: 100vh;
-    }
-    header {
-      background: #0f172a;
-      color: #fff;
-      padding: 16px 28px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
+    body { font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; background: #f1f5f9; color: #1e293b; min-height: 100vh; }
+    header { background: #0f172a; color: #fff; padding: 16px 28px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
     header h1 { font-size: 1.2rem; font-weight: 600; }
     header .sub { font-size: 0.85rem; color: #94a3b8; margin-top: 2px; }
-    .btn {
-      border: none;
-      cursor: pointer;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      padding: 10px 20px;
-      font-weight: 600;
-      transition: opacity .15s, background .15s;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
+    .btn { border: none; cursor: pointer; border-radius: 8px; font-size: 0.95rem; padding: 10px 20px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .btn-primary { background: #4f46e5; color: #fff; }
-    .btn-primary:hover:not(:disabled) { background: #4338ca; }
     .btn-green { background: #16a34a; color: #fff; }
-    .btn-green:hover:not(:disabled) { background: #15803d; }
     .btn-ghost { background: #e2e8f0; color: #334155; }
+    .btn-danger-sm { background: #fef2f2; color: #dc2626; font-size: 0.8rem; padding: 6px 12px; }
     .btn-outline-light { background: transparent; color: #e2e8f0; border: 1px solid #475569; font-size: 0.85rem; padding: 7px 14px; }
-    main { max-width: 1280px; margin: 28px auto; padding: 0 20px 40px; }
-    .panel {
-      background: #fff;
-      border-radius: 14px;
-      padding: 28px;
-      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
-      max-width: 620px;
-      margin: 30px auto;
-    }
+    main { max-width: 1360px; margin: 26px auto; padding: 0 20px 40px; }
+    .panel { background: #fff; border-radius: 14px; padding: 28px; box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06); max-width: 620px; margin: 30px auto; }
     .panel h2 { font-size: 1.25rem; margin-bottom: 8px; }
     .panel p.muted { color: #64748b; font-size: 0.92rem; line-height: 1.6; margin-bottom: 18px; }
-    label { display: block; font-size: 0.9rem; font-weight: 600; margin: 14px 0 6px; color: #334155; }
-    input[type="text"], input[type="password"], input[type="url"], textarea {
-      width: 100%;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      padding: 10px 12px;
-      font-size: 0.95rem;
-      font-family: inherit;
-      outline: none;
-    }
-    input:focus, textarea:focus { border-color: #6366f1; box-shadow: 0 0 0 3px rgba(99,102,241,0.12); }
-    textarea { resize: vertical; min-height: 96px; line-height: 1.6; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin: 12px 0 6px; color: #334155; }
+    input[type="text"], input[type="password"] { width: 100%; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px 12px; font-size: 0.94rem; font-family: inherit; outline: none; background: #fff; }
+    input:focus, .rich-editor:focus { border-color: #6366f1; box-shadow: 0 0 0 3px rgba(99,102,241,0.12); }
     .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .check-line { display: flex; align-items: center; gap: 8px; font-size: 0.88rem; color: #475569; margin: 12px 0 18px; cursor: pointer; }
-    .help-box {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 16px;
-      margin-bottom: 18px;
-      font-size: 0.88rem;
-      line-height: 1.7;
-      color: #475569;
-    }
+    .help-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; margin-bottom: 18px; font-size: 0.88rem; line-height: 1.7; color: #475569; }
     .help-box ol { padding-left: 20px; margin: 6px 0; }
     .help-box code { background: #e2e8f0; padding: 1px 6px; border-radius: 4px; font-size: 0.85rem; }
     .help-box a { color: #4f46e5; font-weight: 600; }
@@ -88,84 +35,60 @@
     .msg.error { display: block; background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
     .msg.ok { display: block; background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
     .msg.info { display: block; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
-    .editor-grid { display: grid; grid-template-columns: 420px 1fr; gap: 24px; align-items: start; }
-    @media (max-width: 960px) { .editor-grid { grid-template-columns: 1fr; } }
-    .card-box { background: #fff; border-radius: 14px; padding: 24px; box-shadow: 0 4px 20px rgba(15,23,42,0.06); }
-    .card-box h3 { font-size: 1.05rem; margin-bottom: 6px; }
-    .field-hint { font-size: 0.8rem; color: #64748b; font-weight: 400; margin-top: -2px; margin-bottom: 4px; }
-    .swatches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 8px; }
-    .swatch {
-      border: 2px solid transparent;
-      border-radius: 10px;
-      padding: 8px;
-      cursor: pointer;
-      background: #f8fafc;
-      font-size: 0.8rem;
-      text-align: center;
-      color: #334155;
-    }
-    .swatch.active { border-color: #4f46e5; }
-    .swatch-color { height: 32px; border-radius: 6px; margin-bottom: 6px; }
-    .color-inputs { display: flex; gap: 16px; margin-top: 12px; align-items: center; font-size: 0.85rem; color: #475569; }
-    .color-inputs input { width: 48px; height: 32px; border: none; background: none; cursor: pointer; padding: 0; }
-    .save-bar {
-      position: sticky;
-      bottom: 0;
-      background: #fff;
-      border-top: 1px solid #e2e8f0;
-      margin: 22px -24px -24px;
-      padding: 16px 24px;
-      border-radius: 0 0 14px 14px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .preview-frame {
-      width: 100%;
-      height: 540px;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      background: #fff;
-    }
+    .layout { display: grid; grid-template-columns: 560px 1fr; gap: 22px; align-items: start; }
+    @media (max-width: 1180px) { .layout { grid-template-columns: 1fr; } }
+    .left-col { display: flex; flex-direction: column; gap: 18px; }
+    .right-col { position: sticky; top: 18px; background: #fff; border-radius: 14px; padding: 18px; box-shadow: 0 4px 20px rgba(15,23,42,0.06); }
+    .card-box { background: #fff; border-radius: 14px; padding: 22px; box-shadow: 0 4px 20px rgba(15,23,42,0.06); }
+    .card-box h3 { font-size: 1.05rem; margin-bottom: 10px; }
+    .field-hint { font-size: 0.8rem; color: #64748b; line-height: 1.5; }
+    .toolbar { display: flex; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+    .tool-btn { border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 6px; padding: 5px 12px; font-size: 0.85rem; cursor: pointer; }
+    .tool-btn:hover { background: #eef2ff; border-color: #a5b4fc; }
+    .rich-editor { min-height: 130px; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px 12px; font-size: 0.95rem; line-height: 1.7; background: #fff; outline: none; }
+    .rich-editor p { margin: 6px 0; }
+    .rich-editor .red { color: #dc2626; font-weight: 600; }
+    .video-pick-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .video-pick { border: 2px solid #e2e8f0; border-radius: 10px; padding: 8px; background: #f8fafc; }
+    .video-pick.selected { border-color: #4f46e5; background: #eef2ff; }
+    .pick-head { display: flex; align-items: center; gap: 8px; margin: 0; cursor: pointer; font-weight: 500; }
+    .pick-head input { width: auto; }
+    .pick-head img, .pick-head video { width: 40px; height: 40px; object-fit: cover; border-radius: 6px; background: #0f172a; flex-shrink: 0; }
+    .pick-name { font-size: 0.8rem; word-break: break-all; line-height: 1.3; }
+    .preview-frame { width: 100%; height: 76vh; min-height: 560px; border: 1px solid #cbd5e1; border-radius: 10px; background: #f4f5f8; }
     .user-pill { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; color: #e2e8f0; }
     .user-pill img { width: 28px; height: 28px; border-radius: 50%; }
+    .sticky-save { position: sticky; bottom: 12px; background: rgba(15,23,42,0.94); backdrop-filter: blur(8px); padding: 14px 18px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+    .sticky-save .msg { margin-top: 10px; }
   </style>
 </head>
 <body>
   <header>
     <div>
-      <h1>网站内容管理后台</h1>
-      <div class="sub">修改内容 → 点击保存 → 自动发布到前台网站</div>
+      <h1>教程网站管理后台</h1>
+      <div class="sub">编辑文字教程（支持标红）· 勾选或上传视频 · 保存后自动发布前台</div>
     </div>
-    <div id="userArea" class="user-pill">
-      <span>未登录</span>
-    </div>
+    <div id="userArea" class="user-pill"><span>未登录</span></div>
   </header>
 
   <main>
     <section id="loginSection" class="panel">
       <h2>🔒 管理员登录</h2>
       <p class="muted">此页面使用 GitHub 官方权限验证身份。只有你的账号令牌才能修改并保存网站，其他人即使打开这个网址也无法写入。</p>
-
       <div class="help-box">
         <strong>第一次使用？按这 3 步获取你的“后台密码”（Token）：</strong>
         <ol>
           <li>点击这里打开 GitHub 令牌创建页：<a href="https://github.com/settings/tokens/new?scopes=repo&amp;description=Website%20Admin" target="_blank" rel="noopener">一键创建 Token（已预填权限）</a></li>
           <li>页面底部点击绿色的 <code>Generate token</code> 按钮（若要求输入 GitHub 密码确认，正常输入即可）。</li>
-          <li>复制生成的以 <code>ghp_</code> 开头的一串字符（只显示这一次），粘贴到下方密码框。建议把有效期 Expiration 设为 1 年或自定义，到期后重新生成即可。</li>
+          <li>复制生成的以 <code>ghp_</code> 开头的一串字符（只显示这一次），粘贴到下方密码框。建议把有效期 Expiration 设为 1 年。</li>
         </ol>
       </div>
-
       <label for="tokenInput">输入后台密码（GitHub Token）</label>
       <div class="row" style="flex-wrap:nowrap;">
         <input type="password" id="tokenInput" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" autocomplete="off" style="flex:1;">
         <button type="button" class="btn btn-ghost" id="toggleTokenBtn" style="padding:10px 12px;">显示</button>
       </div>
-      <label class="check-line">
-        <input type="checkbox" id="rememberToken" checked>
-        在这台电脑的此浏览器中记住密码（公共电脑请勿勾选）
-      </label>
+      <label class="check-line"><input type="checkbox" id="rememberToken" checked> 在这台电脑的此浏览器中记住密码（公共电脑请勿勾选）</label>
       <div class="row">
         <button class="btn btn-primary" id="loginBtn">登录后台</button>
         <a class="btn btn-ghost" href="/" target="_blank" rel="noopener">查看前台网站</a>
@@ -173,424 +96,705 @@
       <div id="loginMsg" class="msg"></div>
     </section>
 
-    <section id="editorSection" class="editor-grid" style="display:none;">
-      <div class="card-box">
-        <h3>编辑欢迎页内容</h3>
-        <p class="field-hint">右侧可实时预览效果，满意后再点击底部“保存并发布”。</p>
+    <section id="editorSection" style="display:none;">
+      <div class="layout">
+        <div class="left-col">
+          <div class="card-box">
+            <h3>网站顶部标题</h3>
+            <label>网站名称</label>
+            <input type="text" id="siteTitle">
+            <label>副标题说明</label>
+            <input type="text" id="siteSubtitle">
+          </div>
 
-        <label for="fTitle">浏览器标签页标题</label>
-        <input type="text" id="fTitle">
+          <div class="card-box">
+            <div class="row" style="justify-content:space-between;">
+              <h3 style="margin:0;">上传新视频（MP4）</h3>
+              <input type="file" id="videoFileInput" accept="video/mp4,.mp4" style="display:none;">
+              <button type="button" class="btn btn-primary" id="uploadBtn">＋ 上传新视频</button>
+            </div>
+            <p class="field-hint" style="margin-top:6px;">建议上传已压缩的小体积方形 MP4（单个不超过 24MB）。上传后会自动加入最后一节并勾选。</p>
+            <div id="uploadMsg" class="msg"></div>
+          </div>
 
-        <label for="fHeading">主欢迎语（大标题）</label>
-        <input type="text" id="fHeading">
+          <div id="sectionsWrap"></div>
 
-        <label for="fBody">正文内容（支持换行）</label>
-        <textarea id="fBody"></textarea>
+          <button type="button" class="btn btn-ghost" id="addSectionBtn">＋ 添加一个新的教程小节</button>
 
-        <label for="fBadge">底部小标签文字（留空则不显示）</label>
-        <input type="text" id="fBadge">
-
-        <label>跳转按钮（可选，两个都填才显示）</label>
-        <div class="field-hint">例如按钮写“联系我”，链接填你的主页地址</div>
-        <input type="text" id="fBtnText" placeholder="按钮文字（可不填）" style="margin-top:6px;">
-        <input type="url" id="fBtnUrl" placeholder="https://..." style="margin-top:8px;">
-
-        <label>背景配色方案</label>
-        <div class="swatches" id="swatches"></div>
-        <div class="color-inputs">
-          <span>自定义颜色：</span>
-          <input type="color" id="c1" value="#667eea">
-          <span>到</span>
-          <input type="color" id="c2" value="#764ba2">
+          <div class="sticky-save">
+            <div class="row">
+              <button type="button" class="btn btn-green" id="saveBtn" style="flex:1;">💾 保存并发布到网站</button>
+              <a href="/" target="_blank" rel="noopener" class="btn btn-outline-light">打开前台 ↗</a>
+            </div>
+            <div id="saveMsg" class="msg"></div>
+          </div>
         </div>
 
-        <div class="save-bar">
-          <button class="btn btn-green" id="saveBtn" style="flex:1;">💾 保存并发布到网站</button>
+        <div class="right-col">
+          <div class="row" style="justify-content:space-between; margin-bottom:10px;">
+            <strong style="font-size:0.95rem;">前台实时预览</strong>
+            <span class="field-hint">预览里可直接试播放视频</span>
+          </div>
+          <iframe id="preview" class="preview-frame" title="前台预览"></iframe>
         </div>
-        <div id="saveMsg" class="msg"></div>
-      </div>
-
-      <div class="card-box">
-        <div class="row" style="justify-content:space-between; margin-bottom:12px;">
-          <h3 style="margin:0;">前台实时预览</h3>
-          <a href="/" target="_blank" rel="noopener" class="btn btn-ghost" style="padding:6px 12px; font-size:0.85rem;">打开线上网站 ↗</a>
-        </div>
-        <iframe id="preview" class="preview-frame" title="预览"></iframe>
       </div>
     </section>
   </main>
 
   <script>
-    const REPO_OWNER = 'wkunu';
-    const REPO_NAME = 'wkunu.github.io';
-    const API_BASE = 'https://api.github.com';
-    const STORAGE_KEY = 'wkunu_site_admin_token';
+    function escHtml(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[ch]));
+}
+function safeVideoSrc(u) {
+  const v = String(u || '').trim();
+  if (!v || /^javascript:/i.test(v) || /["'<>]/.test(v)) return '';
+  return escHtml(v);
+}
+function buildPageHtml(d) {
+  const version = d.version || Date.now().toString();
+  const dataJson = JSON.stringify({
+    siteTitle: d.siteTitle,
+    siteSubtitle: d.siteSubtitle,
+    sections: d.sections
+  }).replace(/</g, '\\u003c');
 
-    const THEMES = [
-      { name: '紫蓝梦幻', c1: '#667eea', c2: '#764ba2' },
-      { name: '落日余晖', c1: '#ff9966', c2: '#ff5e62' },
-      { name: '薄荷清晨', c1: '#11998e', c2: '#38ef7d' },
-      { name: '深邃星空', c1: '#0f2027', c2: '#2c5364' },
-      { name: '樱花物语', c1: '#ff9a9e', c2: '#fecfef' },
-      { name: '碧海蓝天', c1: '#2193b0', c2: '#6dd5ed' }
-    ];
+  const sectionsHtml = (d.sections || []).map(sec => {
+    const videos = (sec.videos || []).map(v => {
+      const src = safeVideoSrc(v.src);
+      if (!src) return '';
+      const posterAttr = v.poster ? ` poster="${safeVideoSrc(v.poster)}"` : '';
+      const preload = v.poster ? 'none' : 'metadata';
+      const caption = v.caption ? `<div class="video-caption">${escHtml(v.caption)}</div>` : '';
+      return `<div class="video-card">
+        <div class="video-box">
+          <video src="${src}"${posterAttr} preload="${preload}" playsinline controls></video>
+          <button type="button" class="play-overlay" aria-label="播放视频">
+            <svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l10.7-6.86a1.03 1.03 0 0 0 0-1.76L9.56 4.26C8.87 3.84 8 4.34 8 5.14z"/></svg>
+          </button>
+        </div>
+        ${caption}
+      </div>`;
+    }).join('\n      ');
+    const gridHtml = videos.trim()
+      ? `\n      <div class="video-grid">\n      ${videos}\n      </div>` : '';
+    return `<section class="tutorial-section">
+      <h2 class="section-heading">${escHtml(sec.heading)}</h2>
+      <div class="tutorial-text">${sec.html || ''}</div>${gridHtml}
+    </section>`;
+  }).join('\n    ');
 
-    const DEFAULTS = {
-      title: '欢迎来到我的网站',
-      heading: '👋 欢迎来到我的网站！',
-      body: '这里是我的第一个 GitHub Pages 页面，很高兴见到你。',
-      badge: 'Powered by GitHub Pages',
-      btnText: '',
-      btnUrl: '',
-      color1: '#667eea',
-      color2: '#764ba2'
-    };
-
-    let ghToken = '';
-    let currentSha = '';
-
-    const $ = id => document.getElementById(id);
-
-    function esc(s) {
-      return String(s ?? '').replace(/[&<>"']/g, ch => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[ch]));
-    }
-
-    function safeUrl(u) {
-      const v = String(u || '').trim();
-      if (!v || /^javascript:/i.test(v)) return '';
-      return esc(v);
-    }
-
-    function buildHtml(d) {
-      const badgeHtml = d.badge && d.badge.trim()
-        ? `\n    <span class="badge">${esc(d.badge)}</span>` : '';
-      const btnUrl = safeUrl(d.btnUrl);
-      const btnHtml = (btnUrl && d.btnText && d.btnText.trim())
-        ? `\n    <div><a class="btn" href="${btnUrl}" target="_blank" rel="noopener">${esc(d.btnText)}</a></div>` : '';
-      const version = d.version || Date.now().toString();
-      return `<!DOCTYPE html>
+  return `<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="site-version" content="${esc(version)}">
-  <title>${esc(d.title)}</title>
+  <meta name="site-version" content="${escHtml(version)}">
+  <title>${escHtml(d.siteTitle)}</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      min-height: 100vh;
+      font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+      background: #f4f5f8;
+      color: #1e293b;
+      line-height: 1.75;
+    }
+    .site-header {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 34px 20px 28px;
+      text-align: center;
+    }
+    .site-header h1 { font-size: 2rem; color: #0f172a; margin-bottom: 8px; letter-spacing: 1px; }
+    .site-header p { color: #64748b; font-size: 0.95rem; }
+    main { max-width: 1080px; margin: 28px auto 56px; padding: 0 20px; }
+    .tutorial-section {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 28px 30px 32px;
+      margin-bottom: 26px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+    }
+    .section-heading {
+      font-size: 1.35rem;
+      color: #0f172a;
+      margin-bottom: 14px;
+      padding-left: 12px;
+      border-left: 4px solid #dc2626;
+      line-height: 1.4;
+    }
+    .tutorial-text { font-size: 1.02rem; color: #334155; margin-bottom: 22px; }
+    .tutorial-text p { margin: 8px 0; }
+    .red, span.red { color: #dc2626 !important; font-weight: 600; }
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    @media (max-width: 860px) {
+      .video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+      .tutorial-section { padding: 22px 18px 26px; }
+    }
+    @media (max-width: 520px) {
+      .video-grid { grid-template-columns: 1fr; }
+    }
+    .video-card { min-width: 0; }
+    .video-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #0f172a;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+    }
+    .video-box video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .play-overlay {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(3px);
+      color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-      background: linear-gradient(135deg, ${d.color1} 0%, ${d.color2} 100%);
-      color: #fff;
-      padding: 24px;
+      padding-left: 6px;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.15s ease, background 0.15s ease;
+      z-index: 2;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
     }
-    .card {
-      background: rgba(255, 255, 255, 0.12);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      border-radius: 20px;
-      padding: 48px 40px;
+    .play-overlay:hover {
+      background: rgba(220, 38, 38, 0.72);
+      transform: translate(-50%, -50%) scale(1.07);
+    }
+    .video-box.is-playing .play-overlay {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .video-caption {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: #475569;
       text-align: center;
-      max-width: 560px;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
-    }
-    h1 { font-size: 2.4rem; margin-bottom: 16px; line-height: 1.3; }
-    p { font-size: 1.1rem; line-height: 1.7; opacity: 0.92; }
-    .badge {
-      display: inline-block;
-      margin-top: 24px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.2);
-      font-size: 0.85rem;
-    }
-    .btn {
-      display: inline-block;
-      margin-top: 24px;
-      padding: 11px 26px;
-      border-radius: 999px;
-      background: #ffffff;
-      color: #4f46e5;
-      font-weight: 600;
-      text-decoration: none;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+      font-weight: 500;
     }
   </style>
 </head>
 <body>
-  <main class="card">
-    <h1>${esc(d.heading)}</h1>
-    <p>${esc(d.body).replace(/\r?\n/g, '<br>')}</p>${badgeHtml}${btnHtml}
+  <header class="site-header">
+    <h1>${escHtml(d.siteTitle)}</h1>
+    <p>${escHtml(d.siteSubtitle)}</p>
+  </header>
+  <main>
+    ${sectionsHtml}
   </main>
+  <script type="application/json" id="site-data">${dataJson}<\/script>
+  <script>(${frontendInit.toString()})();<\/script>
 </body>
 </html>`;
-    }
+}
+function frontendInit() {
+  document.querySelectorAll('.video-box').forEach(box => {
+    const video = box.querySelector('video');
+    const overlay = box.querySelector('.play-overlay');
+    if (!video || !overlay) return;
+    overlay.addEventListener('click', e => {
+      e.stopPropagation();
+      e.preventDefault();
+      if (video.paused || video.ended) {
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    });
+    video.addEventListener('play', () => box.classList.add('is-playing'));
+    video.addEventListener('pause', () => box.classList.remove('is-playing'));
+    video.addEventListener('ended', () => box.classList.remove('is-playing'));
+  });
+}
+    (function adminMain() {
+  const REPO_OWNER = 'wkunu';
+  const REPO_NAME = 'wkunu.github.io';
+  const API_BASE = 'https://api.github.com';
+  const STORAGE_KEY = 'wkunu_site_admin_token';
 
-    function toBase64Utf8(str) {
-      const bytes = new TextEncoder().encode(str);
+  const $ = id => document.getElementById(id);
+  let ghToken = '';
+  let currentSha = '';
+  let availableVideos = [];
+
+  function showMsg(el, type, text) {
+    el.className = 'msg ' + type;
+    el.textContent = text;
+  }
+
+  function toBase64Utf8(str) {
+    const bytes = new TextEncoder().encode(str);
+    let binary = '';
+    const chunk = 0x8000;
+    for (let i = 0; i < bytes.length; i += chunk) {
+      binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+    }
+    return btoa(binary);
+  }
+
+  function fromBase64Utf8(b64) {
+    const clean = String(b64 || '').replace(/\s/g, '');
+    const binary = atob(clean);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+
+  function apiHeaders() {
+    return {
+      'Authorization': 'Bearer ' + ghToken,
+      'Accept': 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28'
+    };
+  }
+
+  function sanitizeRichHtml(html) {
+    const doc = new DOMParser().parseFromString('<div>' + html + '</div>', 'text/html');
+    const root = doc.body.firstChild;
+    const allowed = { P: 1, BR: 1, B: 1, STRONG: 1, I: 1, EM: 1, U: 1, SPAN: 1, DIV: 1 };
+    function clean(parent) {
+      for (const child of Array.from(parent.childNodes)) {
+        if (child.nodeType === 3) continue;
+        if (child.nodeType !== 1 || child.tagName === 'SCRIPT' || child.tagName === 'STYLE') {
+          child.remove();
+          continue;
+        }
+        const clsBefore = child.getAttribute('class') || '';
+        const styleBefore = child.getAttribute('style') || '';
+        const wantRed = clsBefore.split(/\s+/).includes('red') || /color\s*:\s*(rgb\(220,\s*38,\s*38\)|#dc2626|red)/i.test(styleBefore);
+        clean(child);
+        if (!allowed[child.tagName]) {
+          while (child.firstChild) parent.insertBefore(child.firstChild, child);
+          child.remove();
+          continue;
+        }
+        while (child.attributes.length) child.removeAttributeNode(child.attributes[0]);
+        if (child.tagName === 'SPAN' && wantRed) child.setAttribute('class', 'red');
+      }
+    }
+    clean(root);
+    return root.innerHTML;
+  }
+
+  function collectData() {
+    const sections = [...document.querySelectorAll('.section-editor')].map(el => ({
+      heading: el.querySelector('.sec-heading').value.trim() || '未命名小节',
+      html: sanitizeRichHtml(el.querySelector('.sec-body').innerHTML),
+      videos: [...el.querySelectorAll('.video-pick.selected')].map(item => ({
+        src: item.dataset.src,
+        poster: item.dataset.poster || '',
+        caption: item.querySelector('.vid-caption-input').value
+      }))
+    }));
+    return {
+      siteTitle: $('siteTitle').value.trim() || '视频教程',
+      siteSubtitle: $('siteSubtitle').value.trim(),
+      sections
+    };
+  }
+
+  let previewTimer = null;
+  function schedulePreview() {
+    clearTimeout(previewTimer);
+    previewTimer = setTimeout(() => {
+      const d = collectData();
+      d.version = 'preview';
+      $('preview').srcdoc = buildPageHtml(d);
+    }, 200);
+  }
+
+  function renderSectionEditors(sections) {
+    const wrap = $('sectionsWrap');
+    wrap.innerHTML = '';
+    sections.forEach((sec, idx) => wrap.appendChild(createSectionEditor(sec, idx)));
+  }
+
+  function createSectionEditor(sec, idx) {
+    const el = document.createElement('div');
+    el.className = 'card-box section-editor';
+    el.innerHTML = `
+      <div class="row" style="justify-content:space-between; margin-bottom:10px;">
+        <strong style="font-size:0.95rem; color:#475569;">教程小节 ${idx + 1}</strong>
+        <button type="button" class="btn btn-danger-sm del-sec-btn">删除此节</button>
+      </div>
+      <label>小节标题</label>
+      <input type="text" class="sec-heading" value="">
+      <label>教程文字</label>
+      <div class="toolbar">
+        <button type="button" class="tool-btn mark-red-btn"><span style="color:#dc2626;">A</span> 标红选中文字</button>
+        <button type="button" class="tool-btn bold-btn"><b>B</b> 加粗</button>
+        <button type="button" class="tool-btn unred-btn">取消标红</button>
+      </div>
+      <div class="rich-editor sec-body" contenteditable="true"></div>
+      <div class="field-hint" style="margin-top:6px;">小提示：先用鼠标选中文字，再点上方「标红选中文字」。段落之间直接按回车换行。</div>
+      <label>本小节展示的视频（勾选即添加，全部并排每行最多 3 个）</label>
+      <div class="video-pick-grid"></div>
+    `;
+    el.querySelector('.sec-heading').value = sec.heading || '';
+    el.querySelector('.sec-body').innerHTML = sec.html || '';
+    renderVideoPicks(el.querySelector('.video-pick-grid'), sec.videos || []);
+
+    el.querySelector('.del-sec-btn').onclick = () => {
+      if (document.querySelectorAll('.section-editor').length <= 1) {
+        alert('至少保留一个小节哦。');
+        return;
+      }
+      el.remove();
+      schedulePreview();
+    };
+    el.querySelectorAll('.tool-btn').forEach(btn => {
+      btn.addEventListener('mousedown', e => e.preventDefault());
+    });
+    el.querySelector('.mark-red-btn').onclick = () => {
+      const editor = el.querySelector('.sec-body');
+      const sel = window.getSelection();
+      if (!sel.rangeCount || sel.isCollapsed || !editor.contains(sel.anchorNode)) {
+        alert('请先用鼠标在教程文字里选中一段文字，再点击「标红」。');
+        return;
+      }
+      const range = sel.getRangeAt(0);
+      const span = document.createElement('span');
+      span.className = 'red';
+      span.appendChild(range.extractContents());
+      range.insertNode(span);
+      sel.removeAllRanges();
+      const newRange = document.createRange();
+      newRange.selectNodeContents(span);
+      sel.addRange(newRange);
+      schedulePreview();
+    };
+    el.querySelector('.bold-btn').onclick = () => {
+      document.execCommand('bold');
+      schedulePreview();
+    };
+    el.querySelector('.unred-btn').onclick = () => {
+      const sel = window.getSelection();
+      if (sel.rangeCount) {
+        const node = sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement;
+        const redSpan = node ? node.closest('span.red') : null;
+        if (redSpan) {
+          const parent = redSpan.parentNode;
+          while (redSpan.firstChild) parent.insertBefore(redSpan.firstChild, redSpan);
+          redSpan.remove();
+        } else {
+          document.execCommand('removeFormat');
+        }
+      }
+      schedulePreview();
+    };
+
+    el.querySelectorAll('input, .sec-body').forEach(inp => {
+      inp.addEventListener('input', schedulePreview);
+    });
+    return el;
+  }
+
+  function renderVideoPicks(container, selectedList) {
+    container.innerHTML = '';
+    if (!availableVideos.length) {
+      container.innerHTML = '<div class="field-hint">还没有在仓库 videos/ 文件夹中找到 MP4 视频，可以先用上方「上传新视频」。</div>';
+      return;
+    }
+    const selectedMap = new Map((selectedList || []).map(v => [v.src, v]));
+    availableVideos.forEach(v => {
+      const sel = selectedMap.get(v.src);
+      const isSel = !!sel;
+      const item = document.createElement('div');
+      item.className = 'video-pick' + (isSel ? ' selected' : '');
+      item.dataset.src = v.src;
+      item.dataset.poster = v.poster || '';
+      const thumbHtml = v.poster
+        ? `<img src="${escHtml(v.poster)}" alt="" loading="lazy">`
+        : `<video src="${escHtml(v.src)}" preload="metadata" muted></video>`;
+      item.innerHTML = `
+        <label class="pick-head">
+          <input type="checkbox" ${isSel ? 'checked' : ''}>
+          ${thumbHtml}
+          <span class="pick-name">${escHtml(v.src.split('/').pop())}</span>
+        </label>
+        <input type="text" class="vid-caption-input" placeholder="视频下方说明文字" value="${escHtml(sel ? (sel.caption || '') : '')}" style="${isSel ? '' : 'visibility:hidden;'} margin-top:8px; font-size:0.85rem; padding:7px 10px;">
+      `;
+      const cb = item.querySelector('input[type="checkbox"]');
+      cb.addEventListener('change', () => {
+        item.classList.toggle('selected', cb.checked);
+        item.querySelector('.vid-caption-input').style.visibility = cb.checked ? '' : 'hidden';
+        schedulePreview();
+      });
+      item.querySelector('.vid-caption-input').addEventListener('input', schedulePreview);
+      container.appendChild(item);
+    });
+  }
+
+  async function loadAvailableVideos() {
+    const res = await fetch(`${API_BASE}/repos/${REPO_OWNER}/${REPO_NAME}/contents/videos?ref=main&t=${Date.now()}`, { headers: apiHeaders(), cache: 'no-store' });
+    if (!res.ok) {
+      availableVideos = [];
+      return;
+    }
+    const list = await res.json();
+    if (!Array.isArray(list)) { availableVideos = []; return; }
+    const names = new Set(list.map(f => f.name));
+    availableVideos = list
+      .filter(f => f.type === 'file' && /\.mp4$/i.test(f.name))
+      .map(f => {
+        const base = f.name.replace(/\.mp4$/i, '');
+        const posterName = base + '.jpg';
+        return {
+          src: 'videos/' + f.name,
+          poster: names.has(posterName) ? 'videos/' + posterName : ''
+        };
+      })
+      .sort((a, b) => a.src.localeCompare(b.src, undefined, { numeric: true }));
+  }
+
+  async function uploadVideoFile(file) {
+    if (!/\.mp4$/i.test(file.name)) {
+      showMsg($('uploadMsg'), 'error', '请上传 MP4 格式的视频文件。');
+      return;
+    }
+    if (file.size > 24 * 1024 * 1024) {
+      showMsg($('uploadMsg'), 'error', '这个视频有 ' + (file.size / 1024 / 1024).toFixed(1) + 'MB，超过单次上传建议上限 24MB。建议先用剪辑软件导出小尺寸或更高压缩率的版本再传。');
+      return;
+    }
+    const btn = $('uploadBtn');
+    btn.disabled = true;
+    try {
+      showMsg($('uploadMsg'), 'info', `正在上传「${file.name}」（${(file.size / 1024 / 1024).toFixed(2)}MB）到 GitHub...`);
+      const fname = 'v_' + Date.now() + '.mp4';
+      const buf = new Uint8Array(await file.arrayBuffer());
       let binary = '';
       const chunk = 0x8000;
-      for (let i = 0; i < bytes.length; i += chunk) {
-        binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+      for (let i = 0; i < buf.length; i += chunk) {
+        binary += String.fromCharCode.apply(null, buf.subarray(i, i + chunk));
       }
-      return btoa(binary);
-    }
-
-    function fromBase64Utf8(b64) {
-      const clean = b64.replace(/\s/g, '');
-      const binary = atob(clean);
-      const bytes = new Uint8Array(binary.length);
-      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-      return new TextDecoder().decode(bytes);
-    }
-
-    function apiHeaders() {
-      return {
-        'Authorization': 'Bearer ' + ghToken,
-        'Accept': 'application/vnd.github+json',
-        'X-GitHub-Api-Version': '2022-11-28'
-      };
-    }
-
-    function showMsg(el, type, text) {
-      el.className = 'msg ' + type;
-      el.textContent = text;
-    }
-
-    function getFormData() {
-      return {
-        title: $('fTitle').value.trim() || '我的网站',
-        heading: $('fHeading').value,
-        body: $('fBody').value,
-        badge: $('fBadge').value,
-        btnText: $('fBtnText').value,
-        btnUrl: $('fBtnUrl').value,
-        color1: $('c1').value,
-        color2: $('c2').value
-      };
-    }
-
-    function setFormData(d) {
-      $('fTitle').value = d.title ?? '';
-      $('fHeading').value = d.heading ?? '';
-      $('fBody').value = d.body ?? '';
-      $('fBadge').value = d.badge ?? '';
-      $('fBtnText').value = d.btnText ?? '';
-      $('fBtnUrl').value = d.btnUrl ?? '';
-      $('c1').value = d.color1 || DEFAULTS.color1;
-      $('c2').value = d.color2 || DEFAULTS.color2;
-      highlightSwatches();
-      updatePreview();
-    }
-
-    function parseHtmlToData(html) {
-      try {
-        const doc = new DOMParser().parseFromString(html, 'text/html');
-        const d = { ...DEFAULTS };
-        d.title = doc.querySelector('title')?.textContent || DEFAULTS.title;
-        d.heading = doc.querySelector('h1')?.textContent || DEFAULTS.heading;
-        const p = doc.querySelector('.card p');
-        if (p) {
-          d.body = p.innerHTML.replace(/<br\s*\/?>/gi, '\n');
-          const tmp = doc.createElement('div');
-          tmp.innerHTML = d.body;
-          d.body = tmp.textContent || tmp.innerText || '';
-        }
-        d.badge = doc.querySelector('.badge')?.textContent || '';
-        const btn = doc.querySelector('a.btn');
-        d.btnText = btn ? btn.textContent : '';
-        d.btnUrl = btn ? btn.getAttribute('href') || '' : '';
-        const styleText = html.match(/linear-gradient\(135deg,\s*([^ ]+)\s+0%,\s*([^\)]+)\s+100%\)/);
-        if (styleText) {
-          d.color1 = styleText[1].trim();
-          d.color2 = styleText[2].trim();
-        }
-        return d;
-      } catch (e) {
-        return { ...DEFAULTS };
+      const b64 = btoa(binary);
+      const putRes = await fetch(`${API_BASE}/repos/${REPO_OWNER}/${REPO_NAME}/contents/videos/${fname}`, {
+        method: 'PUT',
+        headers: { ...apiHeaders(), 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: '后台上传视频 ' + fname, content: b64, branch: 'main' })
+      });
+      if (!putRes.ok) {
+        const eb = await putRes.json().catch(() => ({}));
+        throw new Error('上传失败（HTTP ' + putRes.status + '）：' + (eb.message || ''));
       }
-    }
-
-    function updatePreview() {
-      const d = getFormData();
-      d.version = 'preview';
-      $('preview').srcdoc = buildHtml(d);
-    }
-
-    function highlightSwatches() {
-      document.querySelectorAll('.swatch').forEach(el => {
-        const active = el.dataset.c1.toLowerCase() === $('c1').value.toLowerCase()
-          && el.dataset.c2.toLowerCase() === $('c2').value.toLowerCase();
-        el.classList.toggle('active', active);
+      await loadAvailableVideos();
+      const editors = document.querySelectorAll('.section-editor');
+      const target = editors[editors.length - 1];
+      const newPath = 'videos/' + fname;
+      document.querySelectorAll('.section-editor').forEach(el => {
+        const grid = el.querySelector('.video-pick-grid');
+        const prevSelected = [...el.querySelectorAll('.video-pick.selected')].map(it => ({
+          src: it.dataset.src,
+          poster: it.dataset.poster,
+          caption: it.querySelector('.vid-caption-input').value
+        }));
+        renderVideoPicks(grid, prevSelected);
       });
-    }
-
-    function initSwatches() {
-      const wrap = $('swatches');
-      THEMES.forEach(t => {
-        const div = document.createElement('div');
-        div.className = 'swatch';
-        div.dataset.c1 = t.c1;
-        div.dataset.c2 = t.c2;
-        div.innerHTML = `<div class="swatch-color" style="background:linear-gradient(135deg,${t.c1},${t.c2})"></div>${t.name}`;
-        div.onclick = () => {
-          $('c1').value = t.c1;
-          $('c2').value = t.c2;
-          highlightSwatches();
-          updatePreview();
-        };
-        wrap.appendChild(div);
-      });
-      ['fTitle', 'fHeading', 'fBody', 'fBadge', 'fBtnText', 'fBtnUrl', 'c1', 'c2'].forEach(id => {
-        $(id).addEventListener('input', () => { highlightSwatches(); updatePreview(); });
-      });
-    }
-
-    async function verifyAndLogin(token, remember) {
-      ghToken = token.trim();
-      showMsg($('loginMsg'), 'info', '正在验证密码与权限...');
-      $('loginBtn').disabled = true;
-      try {
-        const userRes = await fetch(API_BASE + '/user', { headers: apiHeaders(), cache: 'no-store' });
-        if (userRes.status === 401) throw new Error('密码（Token）无效或已过期，请重新生成或检查是否复制完整。');
-        if (!userRes.ok) throw new Error('验证失败（HTTP ' + userRes.status + '），请稍后再试。');
-        const user = await userRes.json();
-
-        const repoRes = await fetch(`${API_BASE}/repos/${REPO_OWNER}/${REPO_NAME}`, { headers: apiHeaders(), cache: 'no-store' });
-        if (!repoRes.ok) throw new Error('无法访问网站仓库，请确认令牌勾选了 repo 权限且仓库名正确。');
-        const repo = await repoRes.json();
-        if (!repo.permissions || !repo.permissions.push) {
-          throw new Error('这个令牌没有网站的写入权限，无法保存修改。请确认是用仓库所有者账号生成的、且勾选了 repo 权限。');
+      if (target) {
+        const item = [...target.querySelectorAll('.video-pick')].find(it => it.dataset.src === newPath);
+        if (item) {
+          item.querySelector('input[type="checkbox"]').checked = true;
+          item.classList.add('selected');
+          item.querySelector('.vid-caption-input').style.visibility = '';
         }
-
-        const fileRes = await fetch(`${API_BASE}/repos/${REPO_OWNER}/${REPO_NAME}/contents/index.html?ref=main&t=${Date.now()}`, { headers: apiHeaders(), cache: 'no-store' });
-        if (!fileRes.ok) throw new Error('读取网站文件失败（HTTP ' + fileRes.status + '）。');
-        const fileJson = await fileRes.json();
-        currentSha = fileJson.sha;
-        const currentHtml = fromBase64Utf8(fileJson.content);
-
-        if (remember) {
-          localStorage.setItem(STORAGE_KEY, ghToken);
-          sessionStorage.removeItem(STORAGE_KEY);
-        } else {
-          sessionStorage.setItem(STORAGE_KEY, ghToken);
-          localStorage.removeItem(STORAGE_KEY);
-        }
-
-        $('userArea').innerHTML = `<img src="${esc(user.avatar_url)}" alt=""> <span>已登录：${esc(user.login)}</span> <button class="btn btn-outline-light" id="logoutBtn">退出登录</button>`;
-        $('logoutBtn').onclick = logout;
-
-        $('loginSection').style.display = 'none';
-        $('editorSection').style.display = 'grid';
-        setFormData(parseHtmlToData(currentHtml));
-      } catch (err) {
-        ghToken = '';
-        showMsg($('loginMsg'), 'error', err.message || String(err));
-      } finally {
-        $('loginBtn').disabled = false;
       }
+      schedulePreview();
+      showMsg($('uploadMsg'), 'ok', `「${file.name}」已上传到仓库，并已自动勾选到最后一节。记得点击底部「保存并发布到网站」让它出现在前台！`);
+    } catch (err) {
+      showMsg($('uploadMsg'), 'error', err.message || String(err));
+    } finally {
+      btn.disabled = false;
+      $('videoFileInput').value = '';
     }
+  }
 
-    function logout() {
+  async function verifyAndLogin(token, remember) {
+    ghToken = token.trim();
+    showMsg($('loginMsg'), 'info', '正在验证密码与权限...');
+    $('loginBtn').disabled = true;
+    try {
+      const userRes = await fetch(API_BASE + '/user', { headers: apiHeaders(), cache: 'no-store' });
+      if (userRes.status === 401) throw new Error('密码（Token）无效或已过期，请重新生成或检查是否复制完整。');
+      if (!userRes.ok) throw new Error('验证失败（HTTP ' + userRes.status + '），请稍后再试。');
+      const user = await userRes.json();
+
+      const repoRes = await fetch(`${API_BASE}/repos/${REPO_OWNER}/${REPO_NAME}`, { headers: apiHeaders(), cache: 'no-store' });
+      if (!repoRes.ok) throw new Error('无法访问网站仓库，请确认令牌权限足够。');
+      const repo = await repoRes.json();
+      if (!repo.permissions || !repo.permissions.push) {
+        throw new Error('这个令牌没有网站的写入权限，无法保存修改。');
+      }
+
+      const fileRes = await fetch(`${API_BASE}/repos/${REPO_OWNER}/${REPO_NAME}/contents/index.html?ref=main&t=${Date.now()}`, { headers: apiHeaders(), cache: 'no-store' });
+      if (!fileRes.ok) throw new Error('读取网站文件失败（HTTP ' + fileRes.status + '）。');
+      const fileJson = await fileRes.json();
+      currentSha = fileJson.sha;
+      const currentHtml = fromBase64Utf8(fileJson.content);
+
+      if (remember) {
+        localStorage.setItem(STORAGE_KEY, ghToken);
+        sessionStorage.removeItem(STORAGE_KEY);
+      } else {
+        sessionStorage.setItem(STORAGE_KEY, ghToken);
+        localStorage.removeItem(STORAGE_KEY);
+      }
+
+      $('userArea').innerHTML = `<img src="${escHtml(user.avatar_url)}" alt=""> <span>已登录：${escHtml(user.login)}</span> <button class="btn btn-outline-light" id="logoutBtn">退出登录</button>`;
+      $('logoutBtn').onclick = logout;
+
+      const m = currentHtml.match(/<script type="application\/json" id="site-data">([\s\S]*?)<\/script>/);
+      let data;
+      if (m) {
+        data = JSON.parse(m[1]);
+      } else {
+        throw new Error('当前首页还不是教程页格式，请先用教程页替换首页后再使用此后台。');
+      }
+
+      await loadAvailableVideos();
+
+      $('loginSection').style.display = 'none';
+      $('editorSection').style.display = 'block';
+      $('siteTitle').value = data.siteTitle || '';
+      $('siteSubtitle').value = data.siteSubtitle || '';
+      renderSectionEditors(data.sections || []);
+      $('siteTitle').addEventListener('input', schedulePreview);
+      $('siteSubtitle').addEventListener('input', schedulePreview);
+      schedulePreview();
+    } catch (err) {
       ghToken = '';
-      localStorage.removeItem(STORAGE_KEY);
-      sessionStorage.removeItem(STORAGE_KEY);
-      location.reload();
+      showMsg($('loginMsg'), 'error', err.message || String(err));
+    } finally {
+      $('loginBtn').disabled = false;
     }
+  }
 
-    async function saveSite() {
-      const d = getFormData();
-      if (!d.heading.trim()) {
-        showMsg($('saveMsg'), 'error', '主欢迎语（大标题）不能为空哦。');
-        return;
+  function logout() {
+    ghToken = '';
+    localStorage.removeItem(STORAGE_KEY);
+    sessionStorage.removeItem(STORAGE_KEY);
+    location.reload();
+  }
+
+  async function saveSite() {
+    const d = collectData();
+    if (!d.sections.length) {
+      showMsg($('saveMsg'), 'error', '至少需要一个小节。');
+      return;
+    }
+    const btn = $('saveBtn');
+    btn.disabled = true;
+    const version = Date.now().toString();
+    const html = buildPageHtml({ ...d, version });
+    try {
+      showMsg($('saveMsg'), 'info', '正在提交修改到 GitHub...');
+      const latestRes = await fetch(`${API_BASE}/repos/${REPO_OWNER}/${REPO_NAME}/contents/index.html?ref=main&t=${Date.now()}`, { headers: apiHeaders(), cache: 'no-store' });
+      if (latestRes.status === 401) throw new Error('登录状态已过期，请退出后台重新登录。');
+      if (!latestRes.ok) throw new Error('获取最新文件状态失败（HTTP ' + latestRes.status + '）。');
+      const latestJson = await latestRes.json();
+      currentSha = latestJson.sha;
+
+      const putRes = await fetch(`${API_BASE}/repos/${REPO_OWNER}/${REPO_NAME}/contents/index.html`, {
+        method: 'PUT',
+        headers: { ...apiHeaders(), 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          message: '通过管理后台更新教程网站',
+          content: toBase64Utf8(html),
+          sha: currentSha,
+          branch: 'main'
+        })
+      });
+      if (putRes.status === 401 || putRes.status === 403) throw new Error('保存被拒绝：令牌权限不足或已被撤销（HTTP ' + putRes.status + '）。');
+      if (!putRes.ok) {
+        const errBody = await putRes.json().catch(() => ({}));
+        throw new Error('保存失败（HTTP ' + putRes.status + '）：' + (errBody.message || '未知错误'));
       }
-      const btn = $('saveBtn');
-      btn.disabled = true;
-      const version = Date.now().toString();
-      const html = buildHtml({ ...d, version });
+      const putJson = await putRes.json();
+      if (putJson.content && putJson.content.sha) currentSha = putJson.content.sha;
+
+      showMsg($('saveMsg'), 'info', '✅ 内容已提交！GitHub Pages 正在自动部署，通常需要 30~60 秒，请稍候...');
+      const ok = await pollUntilLive(version, 180000);
+      if (ok) {
+        showMsg($('saveMsg'), 'ok', '🎉 发布成功！前台网站已更新为最新内容（有时浏览器有缓存，刷新一下前台即可看到）。');
+      } else {
+        showMsg($('saveMsg'), 'info', '修改已提交到 GitHub，部署排队时间稍长。过一两分钟刷新前台网站即可看到。');
+      }
+    } catch (err) {
+      showMsg($('saveMsg'), 'error', err.message || String(err));
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  async function pollUntilLive(version, timeoutMs) {
+    const start = Date.now();
+    while (Date.now() - start < timeoutMs) {
+      await new Promise(r => setTimeout(r, 6000));
       try {
-        showMsg($('saveMsg'), 'info', '正在提交修改到 GitHub...');
-        const latestRes = await fetch(`${API_BASE}/repos/${REPO_OWNER}/${REPO_NAME}/contents/index.html?ref=main&t=${Date.now()}`, { headers: apiHeaders(), cache: 'no-store' });
-        if (latestRes.status === 401) throw new Error('登录状态已过期，请退出后台重新登录。');
-        if (!latestRes.ok) throw new Error('获取最新文件状态失败（HTTP ' + latestRes.status + '）。');
-        const latestJson = await latestRes.json();
-        currentSha = latestJson.sha;
-
-        const putRes = await fetch(`${API_BASE}/repos/${REPO_OWNER}/${REPO_NAME}/contents/index.html`, {
-          method: 'PUT',
-          headers: { ...apiHeaders(), 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            message: '通过管理后台更新欢迎页内容',
-            content: toBase64Utf8(html),
-            sha: currentSha,
-            branch: 'main'
-          })
-        });
-        if (putRes.status === 401 || putRes.status === 403) throw new Error('保存被拒绝：令牌权限不足或已被撤销（HTTP ' + putRes.status + '）。');
-        if (!putRes.ok) {
-          const errBody = await putRes.json().catch(() => ({}));
-          throw new Error('保存失败（HTTP ' + putRes.status + '）：' + (errBody.message || '未知错误'));
+        const res = await fetch('/?_poll=' + Date.now(), { cache: 'no-store' });
+        if (res.ok) {
+          const text = await res.text();
+          if (text.includes(`content="${version}"`)) return true;
         }
-
-        showMsg($('saveMsg'), 'info', '✅ 内容已提交！GitHub Pages 正在自动部署，通常需要 30~60 秒，请稍候...');
-        const ok = await pollUntilLive(version, 180000);
-        if (ok) {
-          showMsg($('saveMsg'), 'ok', '🎉 发布成功！前台网站已更新为最新内容（有时浏览器有缓存，刷新一下前台即可看到）。');
-        } else {
-          showMsg($('saveMsg'), 'info', '修改已提交到 GitHub，部署排队时间稍长。过一两分钟刷新前台网站即可看到。');
-        }
-      } catch (err) {
-        showMsg($('saveMsg'), 'error', err.message || String(err));
-      } finally {
-        btn.disabled = false;
-      }
+      } catch (e) {}
     }
+    return false;
+  }
 
-    async function pollUntilLive(version, timeoutMs) {
-      const start = Date.now();
-      while (Date.now() - start < timeoutMs) {
-        await new Promise(r => setTimeout(r, 6000));
-        try {
-          const res = await fetch('/?_poll=' + Date.now(), { cache: 'no-store' });
-          if (res.ok) {
-            const text = await res.text();
-            if (text.includes(`content="${version}"`)) return true;
-          }
-        } catch (e) {}
-      }
-      return false;
+  $('toggleTokenBtn').onclick = () => {
+    const inp = $('tokenInput');
+    const isPw = inp.type === 'password';
+    inp.type = isPw ? 'text' : 'password';
+    $('toggleTokenBtn').textContent = isPw ? '隐藏' : '显示';
+  };
+  $('loginBtn').onclick = () => {
+    const t = $('tokenInput').value.trim();
+    if (!t) {
+      showMsg($('loginMsg'), 'error', '请先粘贴你的 GitHub Token。');
+      return;
     }
+    verifyAndLogin(t, $('rememberToken').checked);
+  };
+  $('tokenInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') $('loginBtn').click();
+  });
+  $('saveBtn').onclick = saveSite;
+  $('addSectionBtn').onclick = () => {
+    const count = document.querySelectorAll('.section-editor').length;
+    const el = createSectionEditor({ heading: '新小节标题', html: '<p>在这里输入教程文字，选中文字后点击上方按钮可以标红或加粗。</p>', videos: [] }, count);
+    $('sectionsWrap').appendChild(el);
+    schedulePreview();
+  };
+  $('uploadBtn').onclick = () => $('videoFileInput').click();
+  $('videoFileInput').addEventListener('change', e => {
+    const f = e.target.files && e.target.files[0];
+    if (f) uploadVideoFile(f);
+  });
 
-    $('toggleTokenBtn').onclick = () => {
-      const inp = $('tokenInput');
-      const isPw = inp.type === 'password';
-      inp.type = isPw ? 'text' : 'password';
-      $('toggleTokenBtn').textContent = isPw ? '隐藏' : '显示';
-    };
-    $('loginBtn').onclick = () => {
-      const t = $('tokenInput').value.trim();
-      if (!t) {
-        showMsg($('loginMsg'), 'error', '请先粘贴你的 GitHub Token。');
-        return;
-      }
-      verifyAndLogin(t, $('rememberToken').checked);
-    };
-    $('tokenInput').addEventListener('keydown', e => {
-      if (e.key === 'Enter') $('loginBtn').click();
-    });
-    $('saveBtn').onclick = saveSite;
-
-    initSwatches();
-    const savedToken = localStorage.getItem(STORAGE_KEY) || sessionStorage.getItem(STORAGE_KEY);
-    if (savedToken) {
-      $('rememberToken').checked = !!localStorage.getItem(STORAGE_KEY);
-      verifyAndLogin(savedToken, $('rememberToken').checked);
-    }
+  const savedToken = localStorage.getItem(STORAGE_KEY) || sessionStorage.getItem(STORAGE_KEY);
+  if (savedToken) {
+    $('rememberToken').checked = !!localStorage.getItem(STORAGE_KEY);
+    verifyAndLogin(savedToken, $('rememberToken').checked);
+  }
+})();
   </script>
 </body>
 </html>
