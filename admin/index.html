@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>网站后台管理</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #f1f5f9;
+      color: #1e293b;
+      min-height: 100vh;
+    }
+    header {
+      background: #0f172a;
+      color: #fff;
+      padding: 16px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    header h1 { font-size: 1.2rem; font-weight: 600; }
+    header .sub { font-size: 0.85rem; color: #94a3b8; margin-top: 2px; }
+    .btn {
+      border: none;
+      cursor: pointer;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      padding: 10px 20px;
+      font-weight: 600;
+      transition: opacity .15s, background .15s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: #4f46e5; color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: #4338ca; }
+    .btn-green { background: #16a34a; color: #fff; }
+    .btn-green:hover:not(:disabled) { background: #15803d; }
+    .btn-ghost { background: #e2e8f0; color: #334155; }
+    .btn-outline-light { background: transparent; color: #e2e8f0; border: 1px solid #475569; font-size: 0.85rem; padding: 7px 14px; }
+    main { max-width: 1280px; margin: 28px auto; padding: 0 20px 40px; }
+    .panel {
+      background: #fff;
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      max-width: 620px;
+      margin: 30px auto;
+    }
+    .panel h2 { font-size: 1.25rem; margin-bottom: 8px; }
+    .panel p.muted { color: #64748b; font-size: 0.92rem; line-height: 1.6; margin-bottom: 18px; }
+    label { display: block; font-size: 0.9rem; font-weight: 600; margin: 14px 0 6px; color: #334155; }
+    input[type="text"], input[type="password"], input[type="url"], textarea {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      outline: none;
+    }
+    input:focus, textarea:focus { border-color: #6366f1; box-shadow: 0 0 0 3px rgba(99,102,241,0.12); }
+    textarea { resize: vertical; min-height: 96px; line-height: 1.6; }
+    .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .check-line { display: flex; align-items: center; gap: 8px; font-size: 0.88rem; color: #475569; margin: 12px 0 18px; cursor: pointer; }
+    .help-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 18px;
+      font-size: 0.88rem;
+      line-height: 1.7;
+      color: #475569;
+    }
+    .help-box ol { padding-left: 20px; margin: 6px 0; }
+    .help-box code { background: #e2e8f0; padding: 1px 6px; border-radius: 4px; font-size: 0.85rem; }
+    .help-box a { color: #4f46e5; font-weight: 600; }
+    .msg { margin-top: 14px; padding: 11px 14px; border-radius: 8px; font-size: 0.9rem; display: none; line-height: 1.5; }
+    .msg.error { display: block; background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+    .msg.ok { display: block; background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
+    .msg.info { display: block; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+    .editor-grid { display: grid; grid-template-columns: 420px 1fr; gap: 24px; align-items: start; }
+    @media (max-width: 960px) { .editor-grid { grid-template-columns: 1fr; } }
+    .card-box { background: #fff; border-radius: 14px; padding: 24px; box-shadow: 0 4px 20px rgba(15,23,42,0.06); }
+    .card-box h3 { font-size: 1.05rem; margin-bottom: 6px; }
+    .field-hint { font-size: 0.8rem; color: #64748b; font-weight: 400; margin-top: -2px; margin-bottom: 4px; }
+    .swatches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 8px; }
+    .swatch {
+      border: 2px solid transparent;
+      border-radius: 10px;
+      padding: 8px;
+      cursor: pointer;
+      background: #f8fafc;
+      font-size: 0.8rem;
+      text-align: center;
+      color: #334155;
+    }
+    .swatch.active { border-color: #4f46e5; }
+    .swatch-color { height: 32px; border-radius: 6px; margin-bottom: 6px; }
+    .color-inputs { display: flex; gap: 16px; margin-top: 12px; align-items: center; font-size: 0.85rem; color: #475569; }
+    .color-inputs input { width: 48px; height: 32px; border: none; background: none; cursor: pointer; padding: 0; }
+    .save-bar {
+      position: sticky;
+      bottom: 0;
+      background: #fff;
+      border-top: 1px solid #e2e8f0;
+      margin: 22px -24px -24px;
+      padding: 16px 24px;
+      border-radius: 0 0 14px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .preview-frame {
+      width: 100%;
+      height: 540px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      background: #fff;
+    }
+    .user-pill { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; color: #e2e8f0; }
+    .user-pill img { width: 28px; height: 28px; border-radius: 50%; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>网站内容管理后台</h1>
+      <div class="sub">修改内容 → 点击保存 → 自动发布到前台网站</div>
+    </div>
+    <div id="userArea" class="user-pill">
+      <span>未登录</span>
+    </div>
+  </header>
+
+  <main>
+    <section id="loginSection" class="panel">
+      <h2>🔒 管理员登录</h2>
+      <p class="muted">此页面使用 GitHub 官方权限验证身份。只有你的账号令牌才能修改并保存网站，其他人即使打开这个网址也无法写入。</p>
+
+      <div class="help-box">
+        <strong>第一次使用？按这 3 步获取你的“后台密码”（Token）：</strong>
+        <ol>
+          <li>点击这里打开 GitHub 令牌创建页：<a href="https://github.com/settings/tokens/new?scopes=repo&amp;description=Website%20Admin" target="_blank" rel="noopener">一键创建 Token（已预填权限）</a></li>
+          <li>页面底部点击绿色的 <code>Generate token</code> 按钮（若要求输入 GitHub 密码确认，正常输入即可）。</li>
+          <li>复制生成的以 <code>ghp_</code> 开头的一串字符（只显示这一次），粘贴到下方密码框。建议把有效期 Expiration 设为 1 年或自定义，到期后重新生成即可。</li>
+        </ol>
+      </div>
+
+      <label for="tokenInput">输入后台密码（GitHub Token）</label>
+      <div class="row" style="flex-wrap:nowrap;">
+        <input type="password" id="tokenInput" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" autocomplete="off" style="flex:1;">
+        <button type="button" class="btn btn-ghost" id="toggleTokenBtn" style="padding:10px 12px;">显示</button>
+      </div>
+      <label class="check-line">
+        <input type="checkbox" id="rememberToken" checked>
+        在这台电脑的此浏览器中记住密码（公共电脑请勿勾选）
+      </label>
+      <div class="row">
+        <button class="btn btn-primary" id="loginBtn">登录后台</button>
+        <a class="btn btn-ghost" href="/" target="_blank" rel="noopener">查看前台网站</a>
+      </div>
+      <div id="loginMsg" class="msg"></div>
+    </section>
+
+    <section id="editorSection" class="editor-grid" style="display:none;">
+      <div class="card-box">
+        <h3>编辑欢迎页内容</h3>
+        <p class="field-hint">右侧可实时预览效果，满意后再点击底部“保存并发布”。</p>
+
+        <label for="fTitle">浏览器标签页标题</label>
+        <input type="text" id="fTitle">
+
+        <label for="fHeading">主欢迎语（大标题）</label>
+        <input type="text" id="fHeading">
+
+        <label for="fBody">正文内容（支持换行）</label>
+        <textarea id="fBody"></textarea>
+
+        <label for="fBadge">底部小标签文字（留空则不显示）</label>
+        <input type="text" id="fBadge">
+
+        <label>跳转按钮（可选，两个都填才显示）</label>
+        <div class="field-hint">例如按钮写“联系我”，链接填你的主页地址</div>
+        <input type="text" id="fBtnText" placeholder="按钮文字（可不填）" style="margin-top:6px;">
+        <input type="url" id="fBtnUrl" placeholder="https://..." style="margin-top:8px;">
+
+        <label>背景配色方案</label>
+        <div class="swatches" id="swatches"></div>
+        <div class="color-inputs">
+          <span>自定义颜色：</span>
+          <input type="color" id="c1" value="#667eea">
+          <span>到</span>
+          <input type="color" id="c2" value="#764ba2">
+        </div>
+
+        <div class="save-bar">
+          <button class="btn btn-green" id="saveBtn" style="flex:1;">💾 保存并发布到网站</button>
+        </div>
+        <div id="saveMsg" class="msg"></div>
+      </div>
+
+      <div class="card-box">
+        <div class="row" style="justify-content:space-between; margin-bottom:12px;">
+          <h3 style="margin:0;">前台实时预览</h3>
+          <a href="/" target="_blank" rel="noopener" class="btn btn-ghost" style="padding:6px 12px; font-size:0.85rem;">打开线上网站 ↗</a>
+        </div>
+        <iframe id="preview" class="preview-frame" title="预览"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const REPO_OWNER = 'wkunu';
+    const REPO_NAME = 'wkunu.github.io';
+    const API_BASE = 'https://api.github.com';
+    const STORAGE_KEY = 'wkunu_site_admin_token';
+
+    const THEMES = [
+      { name: '紫蓝梦幻', c1: '#667eea', c2: '#764ba2' },
+      { name: '落日余晖', c1: '#ff9966', c2: '#ff5e62' },
+      { name: '薄荷清晨', c1: '#11998e', c2: '#38ef7d' },
+      { name: '深邃星空', c1: '#0f2027', c2: '#2c5364' },
+      { name: '樱花物语', c1: '#ff9a9e', c2: '#fecfef' },
+      { name: '碧海蓝天', c1: '#2193b0', c2: '#6dd5ed' }
+    ];
+
+    const DEFAULTS = {
+      title: '欢迎来到我的网站',
+      heading: '👋 欢迎来到我的网站！',
+      body: '这里是我的第一个 GitHub Pages 页面，很高兴见到你。',
+      badge: 'Powered by GitHub Pages',
+      btnText: '',
+      btnUrl: '',
+      color1: '#667eea',
+      color2: '#764ba2'
+    };
+
+    let ghToken = '';
+    let currentSha = '';
+
+    const $ = id => document.getElementById(id);
+
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, ch => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[ch]));
+    }
+
+    function safeUrl(u) {
+      const v = String(u || '').trim();
+      if (!v || /^javascript:/i.test(v)) return '';
+      return esc(v);
+    }
+
+    function buildHtml(d) {
+      const badgeHtml = d.badge && d.badge.trim()
+        ? `\n    <span class="badge">${esc(d.badge)}</span>` : '';
+      const btnUrl = safeUrl(d.btnUrl);
+      const btnHtml = (btnUrl && d.btnText && d.btnText.trim())
+        ? `\n    <div><a class="btn" href="${btnUrl}" target="_blank" rel="noopener">${esc(d.btnText)}</a></div>` : '';
+      const version = d.version || Date.now().toString();
+      return `<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="site-version" content="${esc(version)}">
+  <title>${esc(d.title)}</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: linear-gradient(135deg, ${d.color1} 0%, ${d.color2} 100%);
+      color: #fff;
+      padding: 24px;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 20px;
+      padding: 48px 40px;
+      text-align: center;
+      max-width: 560px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    }
+    h1 { font-size: 2.4rem; margin-bottom: 16px; line-height: 1.3; }
+    p { font-size: 1.1rem; line-height: 1.7; opacity: 0.92; }
+    .badge {
+      display: inline-block;
+      margin-top: 24px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      font-size: 0.85rem;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 24px;
+      padding: 11px 26px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #4f46e5;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>${esc(d.heading)}</h1>
+    <p>${esc(d.body).replace(/\r?\n/g, '<br>')}</p>${badgeHtml}${btnHtml}
+  </main>
+</body>
+</html>`;
+    }
+
+    function toBase64Utf8(str) {
+      const bytes = new TextEncoder().encode(str);
+      let binary = '';
+      const chunk = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunk) {
+        binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+      }
+      return btoa(binary);
+    }
+
+    function fromBase64Utf8(b64) {
+      const clean = b64.replace(/\s/g, '');
+      const binary = atob(clean);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      return new TextDecoder().decode(bytes);
+    }
+
+    function apiHeaders() {
+      return {
+        'Authorization': 'Bearer ' + ghToken,
+        'Accept': 'application/vnd.github+json',
+        'X-GitHub-Api-Version': '2022-11-28'
+      };
+    }
+
+    function showMsg(el, type, text) {
+      el.className = 'msg ' + type;
+      el.textContent = text;
+    }
+
+    function getFormData() {
+      return {
+        title: $('fTitle').value.trim() || '我的网站',
+        heading: $('fHeading').value,
+        body: $('fBody').value,
+        badge: $('fBadge').value,
+        btnText: $('fBtnText').value,
+        btnUrl: $('fBtnUrl').value,
+        color1: $('c1').value,
+        color2: $('c2').value
+      };
+    }
+
+    function setFormData(d) {
+      $('fTitle').value = d.title ?? '';
+      $('fHeading').value = d.heading ?? '';
+      $('fBody').value = d.body ?? '';
+      $('fBadge').value = d.badge ?? '';
+      $('fBtnText').value = d.btnText ?? '';
+      $('fBtnUrl').value = d.btnUrl ?? '';
+      $('c1').value = d.color1 || DEFAULTS.color1;
+      $('c2').value = d.color2 || DEFAULTS.color2;
+      highlightSwatches();
+      updatePreview();
+    }
+
+    function parseHtmlToData(html) {
+      try {
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        const d = { ...DEFAULTS };
+        d.title = doc.querySelector('title')?.textContent || DEFAULTS.title;
+        d.heading = doc.querySelector('h1')?.textContent || DEFAULTS.heading;
+        const p = doc.querySelector('.card p');
+        if (p) {
+          d.body = p.innerHTML.replace(/<br\s*\/?>/gi, '\n');
+          const tmp = doc.createElement('div');
+          tmp.innerHTML = d.body;
+          d.body = tmp.textContent || tmp.innerText || '';
+        }
+        d.badge = doc.querySelector('.badge')?.textContent || '';
+        const btn = doc.querySelector('a.btn');
+        d.btnText = btn ? btn.textContent : '';
+        d.btnUrl = btn ? btn.getAttribute('href') || '' : '';
+        const styleText = html.match(/linear-gradient\(135deg,\s*([^ ]+)\s+0%,\s*([^\)]+)\s+100%\)/);
+        if (styleText) {
+          d.color1 = styleText[1].trim();
+          d.color2 = styleText[2].trim();
+        }
+        return d;
+      } catch (e) {
+        return { ...DEFAULTS };
+      }
+    }
+
+    function updatePreview() {
+      const d = getFormData();
+      d.version = 'preview';
+      $('preview').srcdoc = buildHtml(d);
+    }
+
+    function highlightSwatches() {
+      document.querySelectorAll('.swatch').forEach(el => {
+        const active = el.dataset.c1.toLowerCase() === $('c1').value.toLowerCase()
+          && el.dataset.c2.toLowerCase() === $('c2').value.toLowerCase();
+        el.classList.toggle('active', active);
+      });
+    }
+
+    function initSwatches() {
+      const wrap = $('swatches');
+      THEMES.forEach(t => {
+        const div = document.createElement('div');
+        div.className = 'swatch';
+        div.dataset.c1 = t.c1;
+        div.dataset.c2 = t.c2;
+        div.innerHTML = `<div class="swatch-color" style="background:linear-gradient(135deg,${t.c1},${t.c2})"></div>${t.name}`;
+        div.onclick = () => {
+          $('c1').value = t.c1;
+          $('c2').value = t.c2;
+          highlightSwatches();
+          updatePreview();
+        };
+        wrap.appendChild(div);
+      });
+      ['fTitle', 'fHeading', 'fBody', 'fBadge', 'fBtnText', 'fBtnUrl', 'c1', 'c2'].forEach(id => {
+        $(id).addEventListener('input', () => { highlightSwatches(); updatePreview(); });
+      });
+    }
+
+    async function verifyAndLogin(token, remember) {
+      ghToken = token.trim();
+      showMsg($('loginMsg'), 'info', '正在验证密码与权限...');
+      $('loginBtn').disabled = true;
+      try {
+        const userRes = await fetch(API_BASE + '/user', { headers: apiHeaders(), cache: 'no-store' });
+        if (userRes.status === 401) throw new Error('密码（Token）无效或已过期，请重新生成或检查是否复制完整。');
+        if (!userRes.ok) throw new Error('验证失败（HTTP ' + userRes.status + '），请稍后再试。');
+        const user = await userRes.json();
+
+        const repoRes = await fetch(`${API_BASE}/repos/${REPO_OWNER}/${REPO_NAME}`, { headers: apiHeaders(), cache: 'no-store' });
+        if (!repoRes.ok) throw new Error('无法访问网站仓库，请确认令牌勾选了 repo 权限且仓库名正确。');
+        const repo = await repoRes.json();
+        if (!repo.permissions || !repo.permissions.push) {
+          throw new Error('这个令牌没有网站的写入权限，无法保存修改。请确认是用仓库所有者账号生成的、且勾选了 repo 权限。');
+        }
+
+        const fileRes = await fetch(`${API_BASE}/repos/${REPO_OWNER}/${REPO_NAME}/contents/index.html?ref=main&t=${Date.now()}`, { headers: apiHeaders(), cache: 'no-store' });
+        if (!fileRes.ok) throw new Error('读取网站文件失败（HTTP ' + fileRes.status + '）。');
+        const fileJson = await fileRes.json();
+        currentSha = fileJson.sha;
+        const currentHtml = fromBase64Utf8(fileJson.content);
+
+        if (remember) {
+          localStorage.setItem(STORAGE_KEY, ghToken);
+          sessionStorage.removeItem(STORAGE_KEY);
+        } else {
+          sessionStorage.setItem(STORAGE_KEY, ghToken);
+          localStorage.removeItem(STORAGE_KEY);
+        }
+
+        $('userArea').innerHTML = `<img src="${esc(user.avatar_url)}" alt=""> <span>已登录：${esc(user.login)}</span> <button class="btn btn-outline-light" id="logoutBtn">退出登录</button>`;
+        $('logoutBtn').onclick = logout;
+
+        $('loginSection').style.display = 'none';
+        $('editorSection').style.display = 'grid';
+        setFormData(parseHtmlToData(currentHtml));
+      } catch (err) {
+        ghToken = '';
+        showMsg($('loginMsg'), 'error', err.message || String(err));
+      } finally {
+        $('loginBtn').disabled = false;
+      }
+    }
+
+    function logout() {
+      ghToken = '';
+      localStorage.removeItem(STORAGE_KEY);
+      sessionStorage.removeItem(STORAGE_KEY);
+      location.reload();
+    }
+
+    async function saveSite() {
+      const d = getFormData();
+      if (!d.heading.trim()) {
+        showMsg($('saveMsg'), 'error', '主欢迎语（大标题）不能为空哦。');
+        return;
+      }
+      const btn = $('saveBtn');
+      btn.disabled = true;
+      const version = Date.now().toString();
+      const html = buildHtml({ ...d, version });
+      try {
+        showMsg($('saveMsg'), 'info', '正在提交修改到 GitHub...');
+        const latestRes = await fetch(`${API_BASE}/repos/${REPO_OWNER}/${REPO_NAME}/contents/index.html?ref=main&t=${Date.now()}`, { headers: apiHeaders(), cache: 'no-store' });
+        if (latestRes.status === 401) throw new Error('登录状态已过期，请退出后台重新登录。');
+        if (!latestRes.ok) throw new Error('获取最新文件状态失败（HTTP ' + latestRes.status + '）。');
+        const latestJson = await latestRes.json();
+        currentSha = latestJson.sha;
+
+        const putRes = await fetch(`${API_BASE}/repos/${REPO_OWNER}/${REPO_NAME}/contents/index.html`, {
+          method: 'PUT',
+          headers: { ...apiHeaders(), 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            message: '通过管理后台更新欢迎页内容',
+            content: toBase64Utf8(html),
+            sha: currentSha,
+            branch: 'main'
+          })
+        });
+        if (putRes.status === 401 || putRes.status === 403) throw new Error('保存被拒绝：令牌权限不足或已被撤销（HTTP ' + putRes.status + '）。');
+        if (!putRes.ok) {
+          const errBody = await putRes.json().catch(() => ({}));
+          throw new Error('保存失败（HTTP ' + putRes.status + '）：' + (errBody.message || '未知错误'));
+        }
+
+        showMsg($('saveMsg'), 'info', '✅ 内容已提交！GitHub Pages 正在自动部署，通常需要 30~60 秒，请稍候...');
+        const ok = await pollUntilLive(version, 180000);
+        if (ok) {
+          showMsg($('saveMsg'), 'ok', '🎉 发布成功！前台网站已更新为最新内容（有时浏览器有缓存，刷新一下前台即可看到）。');
+        } else {
+          showMsg($('saveMsg'), 'info', '修改已提交到 GitHub，部署排队时间稍长。过一两分钟刷新前台网站即可看到。');
+        }
+      } catch (err) {
+        showMsg($('saveMsg'), 'error', err.message || String(err));
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function pollUntilLive(version, timeoutMs) {
+      const start = Date.now();
+      while (Date.now() - start < timeoutMs) {
+        await new Promise(r => setTimeout(r, 6000));
+        try {
+          const res = await fetch('/?_poll=' + Date.now(), { cache: 'no-store' });
+          if (res.ok) {
+            const text = await res.text();
+            if (text.includes(`content="${version}"`)) return true;
+          }
+        } catch (e) {}
+      }
+      return false;
+    }
+
+    $('toggleTokenBtn').onclick = () => {
+      const inp = $('tokenInput');
+      const isPw = inp.type === 'password';
+      inp.type = isPw ? 'text' : 'password';
+      $('toggleTokenBtn').textContent = isPw ? '隐藏' : '显示';
+    };
+    $('loginBtn').onclick = () => {
+      const t = $('tokenInput').value.trim();
+      if (!t) {
+        showMsg($('loginMsg'), 'error', '请先粘贴你的 GitHub Token。');
+        return;
+      }
+      verifyAndLogin(t, $('rememberToken').checked);
+    };
+    $('tokenInput').addEventListener('keydown', e => {
+      if (e.key === 'Enter') $('loginBtn').click();
+    });
+    $('saveBtn').onclick = saveSite;
+
+    initSwatches();
+    const savedToken = localStorage.getItem(STORAGE_KEY) || sessionStorage.getItem(STORAGE_KEY);
+    if (savedToken) {
+      $('rememberToken').checked = !!localStorage.getItem(STORAGE_KEY);
+      verifyAndLogin(savedToken, $('rememberToken').checked);
+    }
+  </script>
+</body>
+</html>
